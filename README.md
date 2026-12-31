@@ -12,7 +12,7 @@
   </picture>
 </a>
 
-[**Portfolio ↗**](https://zaid-data.vercel.app/) · [**Résumé ↗**](https://zaid-data.vercel.app/Zaid-Shaikh-Resume.pdf) · [**Email ↗**](mailto:shaikh.zaid@northeastern.edu) · [**LinkedIn ↗**](https://www.linkedin.com/in/zaidshaikhengineer/)
+[**Portfolio ↗**](https://zaid-data.vercel.app/) · [**Résumé ↗**](https://zaid-data.vercel.app/Zaid-Shaikh-Resume.pdf) · [**Email ↗**](mailto:zaid07sk@gmail.com) · [**LinkedIn ↗**](https://www.linkedin.com/in/zaidshaikhengineer/)
 
 Data engineer who also builds AI products. MS Computer Science at Northeastern, December 2026, 4.0 GPA.
 Open to full-time roles in data engineering and AI & product engineering from December 2026.
@@ -25,72 +25,74 @@ A number on its own is a claim. Each of these says how it was taken.
 
 | | |
 |:--|:--|
-| **21,091 msg/s** <br> `SUSTAINED THROUGHPUT` | A batch-size experiment showed per-commit overhead dominating MySQL writes: **~2,000 msg/s** at 100-row batches, **~10,000** at 5,000. Write-behind persistence with adaptive batching carried that to 21,091 msg/s on EC2, **99.98% persisted** across 1M messages. |
-| **400 clients** <br> `LIVE FAN-OUT, 0 LOST` | Highest WebSocket step tested, every client at delivery ratio 1.000, **p95 166 ms** exchange-to-client. Across a Flink TaskManager kill, a Kafka restart and 30 s Postgres and Redis outages: **0 trades lost, 0 inconsistent candles**. |
-| **2 of 5** <br> `HYPOTHESES REFUTED` | Written down before any transformation ran, over 9,660,252 Medicare claims. The dashboard publishes the two failures, and a "+2,223% premium" resting on **11 providers** ships with a `thin sample` badge instead of as a finding. |
+| **0 lost** <br> `CONFIRMED MESSAGES` | Chatflow tells a sender "saved" only once Kafka has the message. Across 109 test runs, 104 of them with an injected failure, it lost **none of 1,050,990** confirmed messages. On real AWS servers it lost 0 of 144,734 over 10 runs, 8 with an injected failure. |
+| **8 of 8** <br> `FAILURES RECOVERED` | I broke the crypto pipeline in eight ways, including three minutes without Kafka, and it recovered by itself each time. Trades missed along the way were fetched again by trade ID, leaving **0 of 26,063 missing** and 0 wrong candles. |
+| **2 of 5** <br> `HYPOTHESES THE DATA COULD NOT ANSWER` | Written down before any transformation ran, then tested on Medicare payment records. I first published both as refuted. The dashboard now says this file can't answer them, and lists the correction. |
 
 &nbsp;
 
 ## `02` &nbsp;Work
 
-### [Chatflow](https://github.com/DiazSk/Chatflow-Messaging-System) &nbsp;·&nbsp; real-time messaging infrastructure
+### [Chatflow](https://github.com/DiazSk/chatflow-messaging-system) &nbsp;·&nbsp; a chat backend that says "saved" only when it is
 
-`BACKEND` · **21,091 msg/s sustained · 13 ms reads at 1M rows · 99.98% persisted**
+`BACKEND` · **0 of 1,050,990 confirmed messages lost · 109 test runs, a failure injected in 104**
 
-Per-commit overhead dominated MySQL writes, so persistence is write-behind: a buffer absorbs broker bursts at
-memory speed and commits 500, 2K or 3K rows at a time, sized by queue depth. 5,000-row batches were faster in
-the experiment, but the OOM killer stopped them on a t3.small, so production caps at 3,000. CQRS keeps the read
-model in Redis, so a stalled write never blocks a query.
+My first version, on RabbitMQ and MySQL, told clients "saved" too early: killing the service that stored messages
+under heavy load lost 463 to 13,900 of 240,000. I rebuilt it on Kafka, Cassandra and Redis, and the gateway now
+replies only once Kafka has the message. The price is speed and memory: the new version stores fewer messages per
+second and needs more RAM. Debezium moved 420,261 old messages from MySQL to Cassandra while the first version kept
+running, and every one matched by count and checksum.
 
 <details><summary><b>Architecture</b></summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/chatflow-dark.png">
-  <img src="assets/diagrams/chatflow.png" width="100%" alt="Chatflow architecture: on the write path, chat clients send messages through a WebSocket gateway, RabbitMQ and a consumer pool into an in-memory batch buffer, which commits to MySQL in batches of 500, 2K or 3K rows, sized by queue depth. On the read path, queries hit a Redis read model with a stampede guard; MySQL commits invalidate it and misses fall back to MySQL's reader pool.">
+  <img src="assets/diagrams/chatflow.png" width="100%" alt="Chatflow architecture: chat clients send messages over WebSocket to two gateways, which write to Kafka (12 partitions, keyed by room) and reply success only once Kafka has the message. Three consumers read Kafka independently: fanout sends live messages back to both gateways through Redis Pub/Sub, history stores messages in Cassandra, and analytics keeps counts in Redis. A read API serves history and counts over HTTP.">
 </picture>
 </details>
 
-`Java` `RabbitMQ` `Redis` `MySQL` `HikariCP` `WebSockets` `AWS EC2`
+`Java 21` `Kafka` `Cassandra` `Redis` `Debezium` `WebSockets` `Docker` `Terraform` `AWS EC2` `GitHub Actions`
 
-### [Medicare Reimbursement Gap Analyzer](https://github.com/DiazSk/healthcare-lakehouse-azure) &nbsp;·&nbsp; lakehouse with in-browser SQL
+### [Medicare Reimbursement Gap Analyzer](https://github.com/DiazSk/medicare-reimbursement-gap-analyzer) &nbsp;·&nbsp; lakehouse with in-browser SQL
 
-`DATA ENGINEERING` · **9.66M claims · 231 s medallion run on a laptop · no backend**
+`DATA ENGINEERING` · **48.5M records, 2020 to 2024 · monthly Databricks job for the newest year · no backend** · [live dashboard ↗](https://diazsk.github.io/medicare-reimbursement-gap-analyzer/)
 
-Pre-aggregating the Gold marts made one panel **41% wrong while still looking plausible**: a cube cannot
-reproduce a row-level filter. A parity gate now re-derives every panel from the fact table and fails the build
-on disagreement. The same pass caught two of the 13 quality assertions that could never fail, because a `NULL`
-inside `isin("F","O",None)` makes the predicate `NULL` for every row. Tiered Parquet is read client-side by
-DuckDB-WASM over HTTP range requests. 108 automated tests.
+One dashboard panel was **41% wrong while still looking plausible**: once rows are summed, a filter on single rows
+can't be applied any more. Those filters now run when the tables are built, and 13 checks compare the dashboard's
+answers with the published figures. Two of my first 13 data checks could never fail, because a `NULL` inside
+`isin("F","O",None)` makes the condition `NULL` for every row. Now 25 checks run before the marts, each with a test
+that proves it can fail. DuckDB-WASM reads summary tables in the browser over HTTP range requests. 358 automated tests.
 
 <details><summary><b>Architecture</b></summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/medicare-dark.png">
-  <img src="assets/diagrams/medicare.png" width="100%" alt="Medicare medallion: CMS 2023 claims move from Bronze (3.06 GB CSV as delivered) to Silver (28 explicit casts, 9,660,252 rows), Gold (provider, HCPCS and geography dimensions plus one NPI by HCPCS by place-of-service fact), five pre-aggregated marts with 99 DQ checks and 13 assertions, and through a parity gate to tiered Parquet served by DuckDB-WASM on GitHub Pages with no backend. The original Azure path is retired; the pipeline now runs locally on PySpark 3.5 and Delta 3.3 in 231 seconds.">
+  <img src="assets/diagrams/medicare.png" width="100%" alt="Medicare medallion: five yearly CMS files, 48,531,184 records, move from Bronze (Delta, one partition per year) to Silver (typed, exact decimals), Gold (star schema with a history of 1.5M providers, and 25 checks that run before the marts), five marts with a yearly trend, and through parity checks to Parquet summary tables served by DuckDB-WASM on GitHub Pages with no backend. A laptop runs all five years, a monthly Databricks job runs the newest year, and the original Azure path is retired.">
 </picture>
 </details>
 
-`PySpark 3.5` `Delta Lake` `Azure Databricks` `Azure Data Factory` `ADLS Gen2` `Terraform` `DuckDB-WASM`
+`PySpark` `Delta Lake` `Databricks` `Unity Catalog` `SQL` `DuckDB-WASM` `Terraform` `GitHub Actions`
 
-### [Real-Time Crypto Analyzer](https://github.com/DiazSk/Real-Time-Cryptocurrency-Market-Analyzer) &nbsp;·&nbsp; streaming market terminal
+### [Real-Time Crypto Analyzer](https://github.com/DiazSk/Real-Time-Cryptocurrency-Market-Analyzer) &nbsp;·&nbsp; streaming market analysis
 
-`SYSTEMS` · **17,969 trades, 0 duplicates, 0 missed · 400 clients, 0 lost trades**
+`SYSTEMS` · **8 of 8 injected failures recovered · 0 of 26,063 trades missing after automatic repair**
 
 Every trade for 8 Coinbase pairs, deduplicated on trade ID and rolled into 1-minute candles in **event time**
 with an EWMA z-score detector on top. Each sink carries a different guarantee on purpose: JDBC insert-or-skip,
 transactional Kafka alerts per 30 s checkpoint, at-least-once Redis with client dedupe. Chaos testing found a
 real bug: the API's pub/sub listener died on redis-py's own `ConnectionError`, so live trades never resumed after
-a Redis restart. Fixed, and covered by a test. REST p95 **12.8 ms** at 1,640 req/s.
+a Redis restart. Fixed, and covered by a test. On one laptop
+the API answers 1,559 requests a second (50 clients, p95 61 ms), and 400 WebSocket clients each got every live trade.
 
 <details><summary><b>Architecture</b></summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/crypto-dark.png">
-  <img src="assets/diagrams/crypto.png" width="100%" alt="Real-time crypto analyzer: Coinbase trades for 8 pairs flow through a Python producer and Kafka into Apache Flink, which deduplicates them and builds 1-minute candles in event time. Flink writes candles to TimescaleDB (insert-or-skip), the latest prices to Redis (at-least-once) and alerts back to Kafka exactly once. The producer also sends live trades straight to Redis. FastAPI and a Next.js terminal serve both stores, and Airflow runs hourly backfills, gap repair and a dbt build against TimescaleDB.">
+  <img src="assets/diagrams/crypto.png" width="100%" alt="Real-time crypto analyzer: Coinbase trades for 8 pairs flow through a Python producer and Kafka into Apache Flink, which deduplicates them and builds 1-minute candles in event time. Flink writes candles to TimescaleDB (insert-or-skip), the latest prices to Redis (at-least-once) and alerts back to Kafka exactly once. The producer also sends live trades straight to Redis. FastAPI and a Next.js site serve both stores, and every hour Airflow repairs gaps, archives raw trades to Apache Iceberg and runs a dbt build against TimescaleDB.">
 </picture>
 </details>
 
-`Python` `Kafka` `Flink (Java)` `TimescaleDB` `Redis` `dbt` `Airflow` `FastAPI` `Next.js` `Docker`
+`Python` `Kafka` `Flink (Java)` `TimescaleDB` `Redis` `Iceberg` `dbt` `Airflow` `FastAPI` `Next.js` `Docker`
 
 ### [TripMate](https://github.com/DiazSk/tripmate) &nbsp;·&nbsp; AI trip planner for web and iPhone
 
@@ -117,9 +119,10 @@ by measurement, **3.4× fewer draw calls**.
 
 | | |
 |:--|:--|
-| **2.8M** clean records | [**NYC Taxi Data Lakehouse**](https://github.com/DiazSk/NYC-Taxi-Data-Lakehouse) · 100 GB batch pipeline on AWS. Athena bills per TB scanned, so Glue cleans **once at ingest** and the clean layer becomes a guaranteed fact for dbt. 96.8% retention through quality gates. |
-| **109.8M** real events | [**E-commerce Funnel Lakehouse**](https://github.com/DiazSk/ecommerce-funnel-lakehouse) · Black Friday lifted cart reach 9.2% → **11.7%**, but a four-day tracking gap (468,262 carts, zero purchases) reverses every headline result if left in. Found, measured, excluded, and now guarded by a dbt test. |
-| **90%** lower latency | [**Olist Data Warehouse**](https://github.com/DiazSk/sql-data-warehouse-project) · A strict star schema with **two grain-specific fact tables**: one grain, one join path, no double counting. 14 source systems, 1.6M+ records. |
+| **410.3M** real events | [**E-commerce Funnel Lakehouse**](https://github.com/DiazSk/ecommerce-funnel-lakehouse) · Cart reach was **1.45 points higher** in Black Friday week (95% CI 0.56 to 2.33). I had published 2.5, then found the store silently changed its cart logging on Nov 8, 2019, and corrected it. |
+| **3** marts in dbt | [**NYC Taxi Data Lakehouse**](https://github.com/DiazSk/nyc-taxi-data-lakehouse) · A Glue PySpark job drops null and out-of-range trips **once at ingest**, so every dbt model reads the same clean copy instead of filtering the raw files again. |
+| **1.58M** rows | [**Olist Data Warehouse**](https://github.com/DiazSk/sql-data-warehouse-project) · 14 sources in PostgreSQL. A star schema with **two fact tables**, one for orders and one for items, so each total is counted once. |
+| **37,355** records | **LLM Paraphrase Drift**, an NLP project at Northeastern · Measures how much meaning is lost when a language model rewrites a text again and again, with one score built from SBERT, METEOR and ROUGE-L. |
 
 &nbsp;
 
@@ -133,7 +136,7 @@ them too.
 | Role | Proven by | Status |
 |:--|:--|:--|
 | AI / LLM engineering | [TripMate](https://github.com/DiazSk/tripmate): checks its plan against real forecast, holiday and opening-hours data, every model call traced | Shipped |
-| Product engineering | Chatflow · TripMate: a 21,091 msg/s messaging system and an AI planner in Next.js | Shipped |
+| Product engineering | Chatflow · TripMate: a messaging system that lost none of 1.05M confirmed messages in failure tests, and an AI planner in Next.js | Shipped |
 | UI/UX & product design | Kitchen: a family's kitchen-tablet app, every screen redesigned | Shipping |
 | Design engineering | [zaid-data.vercel.app](https://zaid-data.vercel.app/): explored through dozens of directions in MagicPath, built into one system with Claude Code | Shipping |
 
@@ -157,26 +160,22 @@ The core I reach for, by layer.
 | | |
 |:--|:--|
 | `LANGUAGES` | Python · Java · SQL · TypeScript |
-| `STREAMING & MESSAGING` | Kafka · Flink · RabbitMQ · WebSockets |
-| `COMPUTE & TRANSFORM` | Spark · Databricks + Delta Lake · dbt |
-| `STORAGE & WAREHOUSE` | Snowflake · PostgreSQL · DuckDB · MySQL |
-| `ORCHESTRATION & INFRA` | Airflow · Docker · Terraform · AWS · Azure |
-| `APPS & AI` | Next.js · Claude API |
+| `STREAMING & MESSAGING` | Kafka · Flink · Debezium · WebSockets |
+| `COMPUTE & ORCHESTRATION` | Spark · Databricks + Delta Lake · dbt · Airflow |
+| `STORAGE & WAREHOUSE` | Snowflake · PostgreSQL · DuckDB · Cassandra |
+| `CI/CD & INFRA` | GitHub Actions · Docker · Terraform · AWS · Azure |
+| `APPS & AI` | Next.js · Claude API · MCP |
 
 ## Experience
 
-**Research Co-author, The Laundering Effect** · Khoury College, Northeastern · Fall 2025 – present · `COLM 2026, UNDER REVIEW`<br>
-Measuring cumulative semantic erosion under iterative LLM paraphrasing across 36,800+ records, with a composite
-Semantic Drift Score (SBERT / METEOR / ROUGE-L) that surfaces degradation single-step metrics miss.
-
-**Graduate Teaching Assistant, Machine Learning (CS6140)** · Khoury College, Northeastern · May 2026 – present<br>
-Weekly office hours debugging student implementations of PCA, regression and regularization; grading model code
-and written analyses.
+**Graduate Teaching Assistant, Machine Learning (CS6140)** · Khoury College, Northeastern · May – August 2026<br>
+Held weekly office hours debugging student implementations of PCA, regression and regularization, and graded model
+code and written analyses.
 
 &nbsp;
 
-<a href="mailto:shaikh.zaid@northeastern.edu">
+<a href="mailto:zaid07sk@gmail.com">
   <img src="assets/wordmark.png" width="100%" alt="Contact. Zaid Shaikh. Fin. Full-time from December 2026: data, AI and product engineering. Seattle, WA.">
 </a>
 
-[**shaikh.zaid@northeastern.edu**](mailto:shaikh.zaid@northeastern.edu) · [**LinkedIn**](https://www.linkedin.com/in/zaidshaikhengineer/) · [**zaid-data.vercel.app**](https://zaid-data.vercel.app/)
+[**zaid07sk@gmail.com**](mailto:zaid07sk@gmail.com) · [**LinkedIn**](https://www.linkedin.com/in/zaidshaikhengineer/) · [**zaid-data.vercel.app**](https://zaid-data.vercel.app/)

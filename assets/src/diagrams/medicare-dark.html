@@ -27,7 +27,7 @@ svg { width: 100%; min-width: 960px; display: block; }
 <div class="diagram-container">
 <svg viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="medicare-dark-title medicare-dark-desc">
 <title id="medicare-dark-title">Medicare gap analyzer: medallion</title>
-<desc id="medicare-dark-desc">CMS 2023 claims move from bronze through silver, gold and five marts to tiered Parquet served by DuckDB-WASM, with a parity gate before serving, run first on Azure and now locally on PySpark.</desc>
+<desc id="medicare-dark-desc">Five years of CMS payment records move from bronze through silver, gold and five marts to Parquet summary tables served by DuckDB-WASM, with parity checks before serving. A laptop runs all years, Databricks the newest, and Azure is retired.</desc>
 <defs>
 <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29a"/></marker>
 <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#ff4a2a"/></marker>
@@ -41,7 +41,7 @@ svg { width: 100%; min-width: 960px; display: block; }
 <path d="M 480.0,80 C 480.0,0 668.0,0 668.0,80" fill="none" stroke="#a8a29a" stroke-width="1.4" marker-end="url(#arrow)"/>
 <text x="574.0" y="50" fill="#8c867e" font-size="9" font-family="'Martian Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">AGGREGATE</text>
 <path d="M 668.0,80 C 668.0,0 856.0,0 856.0,80" fill="none" stroke="#ff4a2a" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
-<text x="762.0" y="50" fill="#ff6a4a" font-size="9" font-family="'Martian Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PARITY GATE</text>
+<text x="762.0" y="50" fill="#ff6a4a" font-size="9" font-family="'Martian Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PARITY CHECKS</text>
 <rect x="18" y="80" width="172" height="300" rx="6" fill="#0a0a09"/>
 <rect x="18" y="80" width="172" height="300" rx="6" fill="#151413" stroke="#a8a29a" stroke-width="1"/>
 <path d="M18.5,130 V86 Q18.5,80.5 24,80.5 H184 Q189.5,80.5 189.5,86 V130 Z" fill="rgba(168,162,154,0.1)"/>
@@ -50,58 +50,58 @@ svg { width: 100%; min-width: 960px; display: block; }
 <text x="34" y="168" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Tool</text>
 <text x="34" y="184" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">Spark CSV read</text>
 <text x="34" y="212" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Format</text>
-<text x="34" y="228" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">Delta 3.3</text>
+<text x="34" y="228" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">Delta · by year</text>
 <text x="34" y="256" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Grain</text>
 <text x="34" y="272" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">row as delivered</text>
 <line x1="34" y1="308" x2="174" y2="308" stroke="rgba(242,239,233,0.12)" stroke-width="0.8"/>
 <text x="34" y="324" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Holds</text>
-<text x="34" y="340" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">3.06 GB CMS 2023</text>
-<text x="34" y="353" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">public CSV</text>
+<text x="34" y="340" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">5 yearly CMS files</text>
+<text x="34" y="353" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">size + rows verified</text>
 <rect x="206" y="80" width="172" height="300" rx="6" fill="#0a0a09"/>
 <rect x="206" y="80" width="172" height="300" rx="6" fill="#151413" stroke="#f3eadb" stroke-width="1"/>
 <path d="M206.5,130 V86 Q206.5,80.5 212,80.5 H372 Q377.5,80.5 377.5,86 V130 Z" fill="rgba(242,239,233,0.06)"/>
 <text x="292.0" y="106" fill="#f3eadb" font-size="13" font-weight="700" font-family="'Archivo', system-ui, sans-serif" text-anchor="middle">Silver</text>
 <text x="292.0" y="122" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace" text-anchor="middle">silver/</text>
 <text x="222" y="168" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Tool</text>
-<text x="222" y="184" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">notebook 01</text>
+<text x="222" y="184" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">PySpark</text>
 <text x="222" y="212" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Format</text>
 <text x="222" y="228" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">Delta · typed</text>
 <text x="222" y="256" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Grain</text>
-<text x="222" y="272" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">one claim row</text>
+<text x="222" y="272" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">one record</text>
 <line x1="222" y1="308" x2="362" y2="308" stroke="rgba(242,239,233,0.12)" stroke-width="0.8"/>
 <text x="222" y="324" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Holds</text>
-<text x="222" y="340" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">28 explicit casts</text>
-<text x="222" y="353" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">9,660,252 rows</text>
+<text x="222" y="340" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">exact decimals</text>
+<text x="222" y="353" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">48,531,184 rows</text>
 <rect x="394" y="80" width="172" height="300" rx="6" fill="#0a0a09"/>
 <rect x="394" y="80" width="172" height="300" rx="6" fill="#151413" stroke="#f3eadb" stroke-width="1"/>
 <path d="M394.5,130 V86 Q394.5,80.5 400,80.5 H560 Q565.5,80.5 565.5,86 V130 Z" fill="rgba(242,239,233,0.06)"/>
 <text x="480.0" y="106" fill="#f3eadb" font-size="13" font-weight="700" font-family="'Archivo', system-ui, sans-serif" text-anchor="middle">Gold</text>
 <text x="480.0" y="122" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace" text-anchor="middle">gold/</text>
 <text x="410" y="168" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Tool</text>
-<text x="410" y="184" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">notebooks 02–03</text>
+<text x="410" y="184" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">PySpark</text>
 <text x="410" y="212" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Format</text>
 <text x="410" y="228" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">Delta · star</text>
 <text x="410" y="256" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Grain</text>
-<text x="410" y="272" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">NPI × HCPCS × POS</text>
+<text x="410" y="272" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">NPI × HCPCS × POS × yr</text>
 <line x1="410" y1="308" x2="550" y2="308" stroke="rgba(242,239,233,0.12)" stroke-width="0.8"/>
 <text x="410" y="324" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Holds</text>
-<text x="410" y="340" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">provider · hcpcs · geo</text>
-<text x="410" y="353" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">dims + one fact</text>
+<text x="410" y="340" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">1.5M provider history</text>
+<text x="410" y="353" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">25 checks, then marts</text>
 <rect x="582" y="80" width="172" height="300" rx="6" fill="#0a0a09"/>
 <rect x="582" y="80" width="172" height="300" rx="6" fill="#151413" stroke="#f3eadb" stroke-width="1"/>
 <path d="M582.5,130 V86 Q582.5,80.5 588,80.5 H748 Q753.5,80.5 753.5,86 V130 Z" fill="rgba(242,239,233,0.06)"/>
 <text x="668.0" y="106" fill="#f3eadb" font-size="13" font-weight="700" font-family="'Archivo', system-ui, sans-serif" text-anchor="middle">Marts</text>
 <text x="668.0" y="122" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace" text-anchor="middle">gold/marts/</text>
 <text x="598" y="168" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Tool</text>
-<text x="598" y="184" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">notebook 04</text>
+<text x="598" y="184" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">PySpark</text>
 <text x="598" y="212" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Format</text>
 <text x="598" y="228" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">Delta · 5 marts</text>
 <text x="598" y="256" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Grain</text>
 <text x="598" y="272" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">pre-aggregated</text>
 <line x1="598" y1="308" x2="738" y2="308" stroke="rgba(242,239,233,0.12)" stroke-width="0.8"/>
 <text x="598" y="324" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Holds</text>
-<text x="598" y="340" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">99 DQ checks</text>
-<text x="598" y="353" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">13 assertions</text>
+<text x="598" y="340" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">yearly trend</text>
+<text x="598" y="353" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">skipped if a check fails</text>
 <rect x="770" y="80" width="172" height="300" rx="6" fill="#0a0a09"/>
 <rect x="770" y="80" width="172" height="300" rx="6" fill="rgba(255,59,20,0.07)" stroke="#ff4a2a" stroke-width="1.6"/>
 <path d="M770.5,130 V86 Q770.5,80.5 776,80.5 H936 Q941.5,80.5 941.5,86 V130 Z" fill="rgba(255,59,20,0.14)"/>
@@ -110,23 +110,28 @@ svg { width: 100%; min-width: 960px; display: block; }
 <text x="786" y="168" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Tool</text>
 <text x="786" y="184" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">DuckDB-WASM</text>
 <text x="786" y="212" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Format</text>
-<text x="786" y="228" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">tiered Parquet</text>
+<text x="786" y="228" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">Parquet</text>
 <text x="786" y="256" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Grain</text>
-<text x="786" y="272" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">rows, in the browser</text>
+<text x="786" y="272" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">summary tables</text>
 <line x1="786" y1="308" x2="926" y2="308" stroke="rgba(242,239,233,0.12)" stroke-width="0.8"/>
 <text x="786" y="324" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Holds</text>
 <text x="786" y="340" fill="#ff6a4a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">HTTP range reads</text>
 <text x="786" y="353" fill="#ff6a4a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">no backend</text>
-<rect x="18.0" y="396" width="454.0" height="56" rx="6" fill="#161513" stroke="rgba(242,239,233,0.25)" stroke-width="1" stroke-dasharray="5,3"/>
-<rect x="26.0" y="402" width="84" height="12" rx="2" fill="none" stroke="rgba(168,162,154,0.4)" stroke-width="0.8"/>
-<text x="68.0" y="411" fill="#a8a29a" font-size="7" font-family="'Martian Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">AZURE · RETIRED</text>
-<text x="34.0" y="430" fill="#a8a29a" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Data Factory → ADLS Gen2</text>
-<text x="34.0" y="444" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">Key Vault / Entra ID · the original run</text>
-<rect x="488.0" y="396" width="454.0" height="56" rx="6" fill="#151413" stroke="rgba(242,239,233,0.25)" stroke-width="1"/>
-<rect x="496.0" y="402" width="60" height="12" rx="2" fill="none" stroke="rgba(242,239,233,0.4)" stroke-width="0.8"/>
-<text x="526.0" y="411" fill="#f3eadb" font-size="7" font-family="'Martian Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LOCAL PATH</text>
-<text x="504.0" y="430" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">PySpark 3.5 + Delta 3.3 · local[8]</text>
-<text x="504.0" y="444" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">LAKEHOUSE_LOCAL_ROOT · full run in 231 s</text>
+<rect x="18" y="396" width="298" height="56" rx="6" fill="#151413" stroke="rgba(242,239,233,0.25)" stroke-width="1"/>
+<rect x="26" y="402" width="40.4" height="12" rx="2" fill="none" stroke="rgba(242,239,233,0.4)" stroke-width="0.8"/>
+<text x="46.2" y="411" fill="#f3eadb" font-size="7" font-family="'Martian Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LAPTOP</text>
+<text x="34" y="430" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">All five years</text>
+<text x="34" y="444" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">3 to 6 minutes per year</text>
+<rect x="331" y="396" width="298" height="56" rx="6" fill="#151413" stroke="rgba(242,239,233,0.25)" stroke-width="1"/>
+<rect x="339" y="402" width="116" height="12" rx="2" fill="none" stroke="rgba(242,239,233,0.4)" stroke-width="0.8"/>
+<text x="397" y="411" fill="#f3eadb" font-size="7" font-family="'Martian Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DATABRICKS · MONTHLY</text>
+<text x="347" y="430" fill="#f3eadb" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">The newest year, as a scheduled job</text>
+<text x="347" y="444" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">2024: 9.8M rows</text>
+<rect x="644" y="396" width="298" height="56" rx="6" fill="#161513" stroke="rgba(242,239,233,0.25)" stroke-width="1" stroke-dasharray="5,3"/>
+<rect x="652" y="402" width="89" height="12" rx="2" fill="none" stroke="rgba(168,162,154,0.4)" stroke-width="0.8"/>
+<text x="696.5" y="411" fill="#a8a29a" font-size="7" font-family="'Martian Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">AZURE · RETIRED</text>
+<text x="660" y="430" fill="#a8a29a" font-size="11" font-weight="600" font-family="'Archivo', system-ui, sans-serif">Data Factory → ADLS Gen2</text>
+<text x="660" y="444" fill="#a8a29a" font-size="8.5" font-family="'Martian Mono', ui-monospace, monospace">the original run</text>
 </svg>
 </div>
 </div>
